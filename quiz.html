@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>HTML and CSS Quiz - EMC Quest</title>
+  <link rel="icon" type="image/svg+xml" href="gold-ring-logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -12,14 +13,17 @@
 </head>
 <body class="quiz-page">
   <header class="site-header quiz-header">
-    <a href="library.html" class="brand">
-      <svg class="brand-crest" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-        <polygon points="20,2 38,20 20,38 2,20" stroke="#D4AF37" stroke-width="1.2"/>
-        <circle cx="20" cy="20" r="10" stroke="#D4AF37" stroke-width="1"/>
-        <circle cx="20" cy="20" r="2.5" fill="#D4AF37"/>
-      </svg>
-      <span>EMC Quest</span>
-    </a>
+    <div class="quiz-brand">
+      <a href="library.html" class="brand">
+        <img class="brand-crest" src="gold-ring-logo.svg" alt="">
+        <span>EMC Quest</span>
+      </a>
+      <div class="theme-controls" role="group" aria-label="Color theme">
+        <button class="theme-button" type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+        <button class="theme-button" type="button" data-theme-choice="dark" aria-pressed="true">Dark</button>
+      </div>
+    </div>
+    <span class="player-name-display" id="player-name"></span>
     <a class="quiz-back-link" href="library.html">Back to Library</a>
   </header>
 
@@ -166,6 +170,11 @@
   </main>
 
   <script>
+    const playerName = localStorage.getItem("playerName");
+    if (playerName) {
+      document.getElementById("player-name").textContent = playerName;
+    }
+
     const answers = {
       q1: { answer: "A", explanation: "HTML means HyperText Markup Language. It structures the content of webpages." },
       q2: { answer: "C", explanation: "The h1 element is the highest-level heading and usually represents the page's main heading." },
@@ -252,5 +261,6 @@
       });
     });
   </script>
+  <script src="theme.js"></script>
 </body>
 </html>
