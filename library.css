@@ -78,11 +78,15 @@ body {
 }
 
 .player-name-display {
+  grid-column: 2;
+  grid-row: 1;
   justify-self: center;
+  min-width: 0;
 }
 
 .header-actions {
   grid-column: 3;
+  grid-row: 1;
   justify-self: end;
   display: flex;
   align-items: center;
